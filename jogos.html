@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos | Copa Feminina 2027</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topo-jogos">
+        <nav class="menu-jogos">
+            <h2>Copa Feminina 2027</h2>
+
+            <div>
+                <a href="index.html">Início</a>
+                <a href="selecoes.html">Seleções</a>
+                <a href="sedes.html">Sedes</a>
+                <a href="jogos.html" class="ativo">Jogos</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pagina-jogos">
+
+        <section class="banner-jogos">
+            <p>BRASIL • 2027</p>
+            <h1>Tabela de Jogos</h1>
+            <p>Acompanhe todos os confrontos da Copa do Mundo Feminina.</p>
+        </section>
+
+        <section class="programacao">
+            <h2>Programação da competição</h2>
+            <p>Confira os jogos de cada fase do torneio.</p>
+
+            <div class="filtros-jogos">
+                <button class="filtro-ativo" data-fase="todos">Todos</button>
+                <button data-fase="grupos">Fase de grupos</button>
+                <button data-fase="oitavas">Oitavas</button>
+                <button data-fase="quartas">Quartas</button>
+                <button data-fase="semifinal">Semifinais</button>
+                <button data-fase="final">Final</button>
+            </div>
+
+            <div class="lista-jogos">
+
+                <article class="card-jogo" data-fase="grupos">
+                    <div class="informacoes-jogo">
+                        <span>FASE DE GRUPOS</span>
+                        <p>Data e horário a definir</p>
+                    </div>
+
+                    <div class="confronto">
+                        <div class="time-jogo">
+                            <div class="escudo-placeholder">?</div>
+                            <h3>A definir</h3>
+                        </div>
+
+                        <strong class="versus">VS</strong>
+
+                        <div class="time-jogo">
+                            <div class="escudo-placeholder">?</div>
+                            <h3>A definir</h3>
+                        </div>
+                    </div>
+
+                    <div class="local-jogo">
+                        <span>Estádio a definir</span>
+                    </div>
+                </article>
+
+                <article class="card-jogo" data-fase="grupos">
+                    <div class="informacoes-jogo">
+                        <span>FASE DE GRUPOS</span>
+                        <p>Data e horário a definir</p>
+                    </div>
+
+                    <div class="confronto">
+                        <div class="time-jogo">
+                            <div class="escudo-placeholder">?</div>
+                            <h3>A definir</h3>
+                        </div>
+
+                        <strong class="versus">VS</strong>
+
+                        <div class="time-jogo">
+                            <div class="escudo-placeholder">?</div>
+                            <h3>A definir</h3>
+                        </div>
+                    </div>
+
+                    <div class="local-jogo">
+                        <span>Estádio a definir</span>
+                    </div>
+                </article>
+
+                <article class="card-jogo" data-fase="oitavas">
+                    <div class="informacoes-jogo">
+                        <span>OITAVAS DE FINAL</span>
+                        <p>Data e horário a definir</p>
+                    </div>
+
+                    <div class="confronto">
+                        <div class="time-jogo">
+                            <div class="escudo-placeholder">?</div>
+                            <h3>A definir</h3>
+                        </div>
+
+                        <strong class="versus">VS</strong>
+
+                        <div class="time-jogo">
+                            <div class="escudo-placeholder">?</div>
+                            <h3>A definir</h3>
+                        </div>
+                    </div>
+
+                    <div class="local-jogo">
+                        <span>Estádio a definir</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const filtros = document.querySelectorAll(".filtros-jogos button");
+        const jogos = document.querySelectorAll(".card-jogo");
+
+        filtros.forEach(function(botao) {
+            botao.addEventListener("click", function() {
+
+                filtros.forEach(function(item) {
+                    item.classList.remove("filtro-ativo");
+                });
+
+                botao.classList.add("filtro-ativo");
+
+                const faseSelecionada = botao.dataset.fase;
+
+                jogos.forEach(function(jogo) {
+                    if (faseSelecionada === "todos" ||
+                        jogo.dataset.fase === faseSelecionada) {
+                        jogo.style.display = "block";
+                    } else {
+                        jogo.style.display = "none";
+                    }
+                });
+
+            });
+        });
+    </script>
+
+</body>
+</html>
