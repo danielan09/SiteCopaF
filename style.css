@@ -394,3 +394,12 @@ footer a {
     border-color: #168447;
     box-shadow: 0 0 5px rgba(22, 132, 71, 0.3);
 }
+
+/*Escudos*/
+
+.escudo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
