@@ -284,3 +284,90 @@ footer a {
     }
 }
 
+/* Seleções */
+
+#introducao-selecoes {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+#introducao-selecoes h1 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+#resumo-selecoes {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 30px;
+    text-align: center;
+}
+
+#resumo-selecoes {
+    font-size: 32px;
+}
+
+#selecoes,
+#repescagem {
+    padding: 40px 8%;
+}
+
+#selecoes h3 {
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+.lista-selecoes {
+    display: grid;
+    grid-template-columns: repear(auto-fit, minimax(180px, 1fr));
+    gap: 20px;
+}
+
+.card-selecao {
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+}
+
+.bandeira {
+    font-size: 48px;
+}
+
+.card-selecao h4 {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.card-selecao p {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.card-selecao span:last-child {
+    color: #168447;
+    font-weight: 600;
+}
+
+#repescagem .card-selecao sapn:last-child {
+    color: #c47b16;
+}
+
+#infomacoes-copa {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+@media (max-widht: 600px) {
+
+    #resumo-selecoes {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    #introducao-selecoes h1 {
+        font-size: 28px;
+    }
+}
