@@ -12,6 +12,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 </head>
 
 <body>
@@ -55,11 +60,15 @@
             <p>Cidades-sedes</p>
         </div>
 
-        <div>8</div>
+        <div>
+        <h2>8</h2>
         <p>Estádios</p>
+        </div>
 
-        <div>32</div>
+        <div>
+        <h2>32</dh2>
         <p>Seleções</p>
+        </div>
 
     </section>
 
@@ -285,6 +294,87 @@
                     rel="noopener noreferrer">FIFA</a>
             </p>
         </footer>
+
+        <section id="mapa-sedes">
+
+            <h2>Explorar o Brasil</h2>
+
+            <p>
+                Confira onde estão localizados
+                as oito cidades-sedes do Munidal.
+            </p>
+
+            <div id="mapa"></div>
+
+        </section>
     </main>
+
+    
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+
+    const mapa = L.map('mapa').setView([-14.5, -52], 4);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(mapa);
+
+    const cidades = [
+        {
+            nome: "Belo Horizonte",
+            estadio: "Estádio Mineirão",
+            coordenadas: [-19.8659, -43.9706]
+        },
+        {
+            nome: "Brasília",
+            estadio: "Estádio Nacional",
+            coordenadas: [-15.7835, -47.8992]
+        },
+        {
+            nome: "Fortaleza",
+            estadio: "Arena Castelão",
+            coordenadas: [-3.8073, -38.5225]
+        },
+        {
+            nome: "Porto Alegre",
+            estadio: "Estádio Beira-Rio",
+            coordenadas: [-30.0657, -51.2364]
+        },
+        {
+            nome: "Recife",
+            estadio: "Arena de Pernambuco",
+            coordenadas: [-8.0406, -35.0089]
+        },
+        {
+            nome: "Rio de Janeiro",
+            estadio: "Estádio do Maracanã",
+            coordenadas: [-22.9121, -43.2302]
+        },
+        {
+            nome: "Salvador",
+            estadio: "Arena Fonte Nova",
+            coordenadas: [-12.9786, -38.5044]
+        },
+        {
+            nome: "São Paulo",
+            estadio: "Arena Itaquera",
+            coordenadas: [-23.5453, -46.4731]
+        }
+    ];
+
+    cidades.forEach(function(cidade) {
+
+        L.marker(cidade.coordenadas)
+            .addTo(mapa)
+            .bindPopup(
+                "<strong>" + cidade.nome + "</strong><br>" +
+                cidade.estadio
+            );
+
+    });
+
+</script>
 </body>
 </html>
