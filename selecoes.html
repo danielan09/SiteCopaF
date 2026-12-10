@@ -418,58 +418,48 @@
     </footer>
 
     <script>
-        const campoPesquisa = document.getElementById("pesquisaSelecao");
+        
+const campoPesquisa = document.getElementById("pesquisarSelecao");
 
-        campoPesquisa.addEventListener("input", function () {
+campoPesquisa.addEventListener("input", function () {
 
-            const pesquisa = campoPesquisa.value
+    const pesquisa = campoPesquisa.value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+    const selecoes = document.querySelectorAll(".card-selecao");
+
+    let encontradas = 0;
+
+    selecoes.forEach(function (card) {
+
+        const nome = card.querySelector("h4").textContent
             .toLowerCase()
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "");
 
-            const selecoes = document.querySelectorAll(".card-selecao");
+        if (nome.includes(pesquisa)) {
 
-            let encontradas = 0;
+            card.style.display = "block";
+            encontradas++;
 
-            selecoes.forEach(function (card) {
+        } else {
 
-                const nome = card.querySelector("h4")
-                textContent
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "");
+            card.style.display = "none";
 
-                if (nome.includes(pesquisa)) {
-
-                    card.style.display = "";
-
-                    encontradas++;
-
-                }else{
-
-                    card.style.display = "none";
-
-                }
-
-        });
-
-        const menssagem = document.getElementById("menssagemPesquisa");
-
-        menssagem.hidden = encontradas > 0;
-
-        document.querySelectorAll(".lista-selecoes").forEach(function (grupo) {
-
-            const titulo = grupo.previousElementSibling;
-
-            if (titulo && titulo.tagName === "H3") {
-                const possuiSelecoes = Array.from(grupo.children)
-                    .some(card => card.style.display !== "none");
-
-                    titulo.hidden = !possuiSelecoes;
-            }
-        });
+        }
 
     });
+
+    const mensagem = document.getElementById("mensagemPesquisa");
+
+    if (mensagem) {
+        mensagem.hidden = encontradas > 0;
+    }
+
+});
+
     </script>
     
 </body>
