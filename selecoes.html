@@ -395,6 +395,10 @@
             realizada na América do Sul.
         </p>
 
+        <p id="menssagemPesquisa" hidden>
+            Nenhuma seleção encontrada.
+        </p>
+
         <a href="https://www.fifa.com/pt/tournaments/womens/womenswoerdcup/brazil-2027"
         target="_blank"
         rel="noopener noreferrer">
@@ -412,6 +416,61 @@
             Dados: <a> href="https://fifa.com"FIFA</a>
         </p>
     </footer>
+
+    <script>
+        const campoPesquisa = document.getElementById("pesquisaSelecao");
+
+        campoPesquisa.addEventListener("input", function () {
+
+            const pesquisa = campoPesquisa.value
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+
+            const selecoes = document.querySelectorAll(".card-selecao");
+
+            let encontradas = 0;
+
+            selecoes.forEach(function (card) {
+
+                const nome = card.querySelector("h4")
+                textContent
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+
+                if (nome.includes(pesquisa)) {
+
+                    card.style.display = "";
+
+                    encontradas++;
+
+                }else{
+
+                    card.style.display = "none";
+
+                }
+
+        });
+
+        const menssagem = document.getElementById("menssagemPesquisa");
+
+        menssagem.hidden = encontradas > 0;
+
+        document.querySelectorAll(".lista-selecoes").forEach(function (grupo) {
+
+            const titulo = grupo.previousElementSibling;
+
+            if (titulo && titulo.tagName === "H3") {
+                const possuiSelecoes = Array.from(grupo.children)
+                    .some(card => card.style.display !== "none");
+
+                    titulo.hidden = !possuiSelecoes;
+            }
+        });
+
+    });
+    </script>
     
 </body>
 </html>

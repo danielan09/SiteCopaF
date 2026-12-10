@@ -360,6 +360,8 @@ footer a {
     text-align: center;
 }
 
+/* Celular */ 
+
 @media (max-widht: 600px) {
 
     #resumo-selecoes {
@@ -370,4 +372,25 @@ footer a {
     #introducao-selecoes h1 {
         font-size: 28px;
     }
+}
+
+/* Barra de pesquisa */ 
+
+.pesquisa-selecoes {
+    max-width: 500px;
+    margin: 25px auto 35px;
+}
+
+#pesquisarSelecao {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #ccc;
+    border-radius: 16px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+}
+
+#pesquisarSelecao:focus {
+    border-color: #168447;
+    box-shadow: 0 0 5px rgba(22, 132, 71, 0.3);
 }
